@@ -1,0 +1,156 @@
+/* Mesma identidade do app: céu azul-claro, folhas brancas arredondadas, botões pretos, Gabarito e Inter. */
+@font-face { font-family: Gabarito; src: url(fontes/gabarito.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(fontes/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --ceu: #e2eeff;
+  --tinta: #0b0d12;
+  --corpo: #2b2f36;
+  --sec: #565c66;
+  --azul: #1452b8;
+  --sol: #ffd23f;
+  --n50: #f4f5f7;
+  --n200: #dfe2e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ceu); color: var(--corpo); font: 17px/1.6 Inter, system-ui, sans-serif; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: var(--azul); }
+h1, h2, h3, .marca, .numero { font-family: Gabarito, system-ui, sans-serif; color: var(--tinta); }
+h1, h2 { font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 6.6vw, 5.6rem); line-height: 0.98; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.02; }
+h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+p { max-width: 60ch; text-wrap: pretty; }
+mark { background: var(--sol); color: var(--tinta); padding: 0 0.12em; border-radius: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+.meio { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* Topo */
+.topo { display: flex; align-items: center; gap: 28px; padding-block: 22px; }
+.marca { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
+.topo nav { display: flex; gap: 24px; }
+.topo nav a { color: var(--tinta); text-decoration: none; font-size: 0.95rem; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.botao:hover { background: #262a33; }
+.botao.pequeno { min-height: 44px; padding: 0 20px; font-size: 0.95rem; }
+
+/* Abertura */
+.abertura { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 48px; align-items: center; padding-block: 40px 96px; }
+.abertura p { font-size: 1.2rem; margin-top: 26px; max-width: 46ch; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; }
+.acoes .link { color: var(--tinta); font-weight: 600; text-underline-offset: 5px; }
+.nota { font-size: 0.92rem; color: var(--sec); margin-top: 16px; }
+.abertura .nota { font-size: 0.92rem; margin-top: 18px; }
+
+.leque { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; }
+.leque video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; background: var(--tinta); box-shadow: 0 34px 50px -30px rgb(11 13 18 / 0.55); }
+.leque video:nth-child(1) { transform: rotate(-4deg) translateY(26px); }
+.leque video:nth-child(2) { transform: scale(1.14); position: relative; z-index: 1; }
+.leque video:nth-child(3) { transform: rotate(4deg) translateY(-14px); }
+
+/* Folhas */
+.folha { background: #fff; border-radius: 36px; margin: 0 12px 12px; padding-block: clamp(64px, 9vw, 120px); }
+.folha.escura { background: var(--tinta); color: #c9cdd6; }
+.folha.escura h2, .folha.escura h3 { color: #fff; }
+.abre > p { margin-top: 18px; font-size: 1.12rem; }
+
+/* Galeria */
+.galeria { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.galeria figure { min-width: 0; }
+.tela { position: relative; border-radius: 18px; overflow: hidden; background: #1a1d25; aspect-ratio: 9 / 16; }
+.tela video { width: 100%; height: 100%; object-fit: cover; }
+.tocar { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.tocar span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: rgb(255 255 255 / 0.95); box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+.tocar span::after { content: ''; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--tinta); }
+.tocar:hover span { background: var(--sol); }
+figcaption { margin-top: 14px; font-size: 0.86rem; line-height: 1.45; }
+figcaption b { display: block; font-family: Gabarito, system-ui, sans-serif; font-size: 1.08rem; line-height: 1.2; margin-bottom: 4px; }
+.escura figcaption b { color: #fff; }
+
+/* Passos */
+.passo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px 64px; align-items: center; margin-top: clamp(64px, 8vw, 104px); }
+.numero { display: block; font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--azul); margin-bottom: 14px; }
+.passo p { margin-top: 12px; }
+.passo > *, .rotina figure { min-width: 0; }
+.janela { width: 100%; height: auto; border: 1px solid var(--n200); border-radius: 22px; box-shadow: 0 40px 60px -44px rgb(11 13 18 / 0.45); background: #fff; }
+.quadros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.quadros img { width: 100%; height: auto; border-radius: 14px; }
+.passo .tela { width: min(320px, 100%); margin-inline: auto; box-shadow: 0 40px 60px -36px rgb(11 13 18 / 0.55); }
+
+/* Rotina */
+.rotina { padding-block: clamp(72px, 10vw, 128px); }
+.horas { list-style: none; margin-top: 44px; border-top: 2px solid var(--tinta); }
+.horas li { display: grid; grid-template-columns: clamp(7.5rem, 17vw, 12rem) 1fr; gap: 24px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid rgb(11 13 18 / 0.18); }
+.horas time { font: 800 clamp(2rem, 5vw, 3.6rem) / 1 Gabarito, system-ui, sans-serif; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.horas span { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.rotina figure { margin-top: 56px; }
+.rotina figcaption { font-size: 1.02rem; margin-top: 20px; max-width: 62ch; }
+
+/* Formatos */
+.formatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 48px; }
+.formatos div { border-top: 2px solid var(--tinta); padding-top: 20px; }
+.formatos p { margin-top: 10px; }
+
+/* Preço */
+.preco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 72px; align-items: center; }
+.valor { font: 800 clamp(5.5rem, 15vw, 12rem) / 0.9 Gabarito, system-ui, sans-serif; letter-spacing: -0.04em; color: #fff; white-space: nowrap; }
+.valor small { font-size: 0.34em; letter-spacing: 0; vertical-align: 1.45em; margin-right: 0.15em; color: var(--sol); }
+.preco .detalhe { font-size: 1.2rem; margin-top: 18px; }
+.inclui { list-style: none; border-top: 1px solid rgb(255 255 255 / 0.2); }
+.inclui li { padding-block: 15px; border-bottom: 1px solid rgb(255 255 255 / 0.2); color: #fff; }
+.escura .botao { background: var(--sol); color: var(--tinta); margin-top: 32px; }
+.escura .botao:hover { background: #ffe07d; }
+.escura .nota { color: #9ba1ad; }
+
+/* Antes de comprar */
+.saber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 44px; list-style: none; }
+.saber li { padding-block: 20px; border-top: 1px solid var(--n200); }
+.saber b { display: block; color: var(--tinta); margin-bottom: 4px; }
+
+/* Rodapé */
+footer { padding-block: 44px 56px; font-size: 0.9rem; color: var(--sec); }
+footer p { max-width: 80ch; margin-top: 10px; }
+footer .linha { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; }
+footer .marca { font-size: 1.1rem; }
+
+/* Página de texto */
+.texto { max-width: 46rem; margin-inline: auto; padding: clamp(40px, 6vw, 72px) clamp(22px, 5vw, 64px); }
+.texto h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; }
+.texto h2 { font-size: 1.5rem; margin-top: 40px; letter-spacing: -0.01em; }
+.texto p, .texto ul { margin-top: 14px; }
+.texto ul { padding-left: 22px; }
+
+@media (max-width: 1000px) {
+  .abertura, .preco { grid-template-columns: minmax(0, 1fr); }
+  .abertura { padding-top: 16px; }
+  .leque { width: min(560px, 100%); margin: 20px auto 0; }
+  .passo { grid-template-columns: minmax(0, 1fr); }
+  .galeria { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
+  .galeria figure { flex: 0 0 min(250px, 68%); scroll-snap-align: start; }
+  .formatos { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .topo nav { display: none; }
+  .folha { margin-inline: 6px; border-radius: 28px; }
+  .saber { grid-template-columns: minmax(0, 1fr); }
+  .leque { gap: 8px; }
+  .leque video { border-radius: 14px; }
+  .horas li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .quadros { grid-template-columns: repeat(2, 1fr); }
+  /* Telas largas do app ficam legíveis deslizando para o lado. */
+  .desliza { overflow-x: auto; border-radius: 16px; }
+  .desliza .janela { width: 620px; max-width: none; border-radius: 16px; box-shadow: none; }
+  .rotina picture .janela { max-width: 360px; margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
